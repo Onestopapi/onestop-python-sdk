@@ -130,6 +130,7 @@ class CloudflareWire(Identity):
     iframeUrl: NotRequired[str]
     imageHeight: NotRequired[int | None]
     imageWidth: NotRequired[int | None]
+    imageServerTiming: NotRequired[str | None]
     patStatus: NotRequired[int | None]
     action: NotRequired[str]
     cData: NotRequired[str]

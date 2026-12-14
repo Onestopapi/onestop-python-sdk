@@ -79,7 +79,7 @@ def run_challenge_loop(
             for r in step.requests:
                 if r.purpose == "form":
                     hc.follow_redirects(False)
-                res = hc.do(r.method, r.url, httpclient.cloudflare(r, accept_language, page.url, frame_url), r.body)
+                res = hc.do(r.method, r.url, httpclient.cloudflare(r, accept_language, page.url, frame_url), r.body_bytes())
                 if r.purpose == "challenge":
                     if res.status != 200:
                         sys.exit(f"FAIL challenge request returned {res.status}")
@@ -93,6 +93,7 @@ def run_challenge_loop(
                     if res.content[:8] != b"\x89PNG\r\n\x1a\n":
                         sys.exit("FAIL challenge image: not a PNG")
                     call["image_width"], call["image_height"] = struct.unpack(">II", res.content[16:24])  # PNG IHDR
+                    call["image_server_timing"] = res.header("server-timing")
                 elif r.purpose == "pat":
                     call["pat_status"] = res.status  # a 4xx is normal
                 elif r.purpose == "form":

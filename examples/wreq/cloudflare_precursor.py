@@ -86,7 +86,7 @@ def run_challenge_loop(
             sys.exit(f"FAIL precursor: {e}")
         call = onestop.CloudflareCall(context=step.context)
         for r in step.requests:
-            res = hc.do(r.method, r.url, httpclient.post(accept_language, "text/plain;charset=UTF-8", origin, page.url).with_(r.headers), r.body)
+            res = hc.do(r.method, r.url, httpclient.post(accept_language, "text/plain;charset=UTF-8", origin, page.url).with_(r.headers), r.body_bytes())
             try:
                 reply: PrecursorReply | None = json.loads(res.body)
             except ValueError:

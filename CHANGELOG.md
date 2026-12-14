@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026-12-14)
+
+- Cloudflare: preserve binary request bodies while keeping UTF-8 for text.
+- Cloudflare: forward the challenge image's Server-Timing header.
+
 ## 0.3.0 (2026-11-27)
 
 - DataDome: add explicit interstitial, captcha page and captcha script URLs.

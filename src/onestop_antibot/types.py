@@ -22,6 +22,7 @@ class CloudflareCall(TypedDict, total=False):
     iframe_url: str
     image_height: int | None
     image_width: int | None
+    image_server_timing: str | None
     pat_status: int | None
     action: str
     c_data: str
@@ -126,6 +127,16 @@ class CloudflareHttpRequest:
     url: str = ""
     headers: dict[str, str] = field(default_factory=dict)
     body: str = ""
+
+    @property
+    def content_type(self) -> str:
+        """The content-type header supplied by the API."""
+        return next((value for name, value in self.headers.items() if name.lower() == "content-type"), "")
+
+    def body_bytes(self) -> bytes:
+        """Preserve binary payloads represented as Latin-1 in JSON; text uses UTF-8."""
+        media_type = self.content_type.split(";", 1)[0].strip().lower()
+        return self.body.encode("latin-1" if media_type == "application/octet-stream" else "utf-8")
 
 
 @dataclass
